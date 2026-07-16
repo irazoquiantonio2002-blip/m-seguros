@@ -1,0 +1,149 @@
+/* =========================================================
+   SOLUCIONES — sección SOLUCIONES
+   ========================================================= */
+
+.soluciones {
+  background: var(--color-bg-soft);
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+}
+
+/* --- Encabezado centrado --- */
+.soluciones__head {
+  max-width: 640px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.soluciones__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1.3;
+  color: var(--color-navy);
+  margin-bottom: 1.5rem;
+}
+
+.soluciones__lead {
+  color: var(--color-text-gray);
+  font-size: 0.98rem;
+}
+
+/* --- Grid de soluciones, en tarjetas (2x2) --- */
+.solutions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.solution {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 2rem 1.85rem;
+  box-shadow: 0 6px 20px -14px rgba(23, 40, 74, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.solution:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -14px rgba(23, 40, 74, 0.22);
+}
+
+.solution__icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.solution__icon path,
+.solution__icon circle,
+.solution__icon polyline,
+.solution__icon line {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.solution__title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-bottom: 0.5rem;
+}
+
+.solution__text {
+  color: var(--color-text-gray);
+  font-size: 0.92rem;
+  max-width: 42ch;
+  margin-bottom: 0.9rem;
+}
+
+.solution__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.solution__tag::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+/* --- Cierre --- */
+.soluciones__footer {
+  border-top: 1px solid rgba(23, 40, 74, 0.15);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.soluciones__footer-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-bottom: 0.75rem;
+}
+
+.soluciones__footer-text {
+  color: var(--color-text-gray);
+  font-size: 0.95rem;
+  max-width: 70ch;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  .solutions-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .solution {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.75rem 1.5rem;
+  }
+
+  .solution__icon {
+    width: 46px;
+    height: 46px;
+  }
+}

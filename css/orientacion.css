@@ -1,0 +1,117 @@
+/* =========================================================
+   ORIENTACIÓN
+   ========================================================= */
+
+.orientacion {
+  background: var(--color-bg-soft);
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+}
+
+/* --- Encabezado centrado --- */
+.orientacion__head {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.orientacion__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.3;
+  color: var(--color-navy);
+  margin-bottom: 1.25rem;
+}
+
+.orientacion__lead {
+  color: var(--color-text-gray);
+  font-size: 0.95rem;
+}
+
+/* --- Grid de preguntas, en tarjetas --- */
+.orientacion-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.75rem;
+  padding: clamp(2rem, 4vw, 3rem) 0;
+}
+
+.orientacion-item {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 6px 20px -14px rgba(23, 40, 74, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.orientacion-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -14px rgba(23, 40, 74, 0.22);
+}
+
+.orientacion-item__icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1.5rem;
+}
+
+.orientacion-item__icon path,
+.orientacion-item__icon circle,
+.orientacion-item__icon line,
+.orientacion-item__icon polyline {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orientacion-item__title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-navy);
+  margin-bottom: 0.85rem;
+}
+
+.orientacion-item__text {
+  color: var(--color-text-gray);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.orientacion-item__tag {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.orientacion-item__tag::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--color-gold);
+  margin-top: 0.6em;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  .orientacion-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .orientacion-grid {
+    grid-template-columns: 1fr;
+  }
+}

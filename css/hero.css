@@ -1,0 +1,338 @@
+/* =========================================================
+   HERO — sección INICIO
+   Foto de fondo (hero-familia.png) fija en pantalla completa
+   (background-attachment: fixed en escritorio/tablet) + overlay
+   cinematográfico. El contenido va alineado a la izquierda: la
+   foto tiene a la familia visible del lado derecho y queda más
+   "cargada" del lado izquierdo, así que el degradado oscurece
+   ese lado para dar contraste al texto.
+   ========================================================= */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+
+/* --- Fotografía de fondo --- */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../imagenes/hero-familia.png");
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 901px) {
+  .hero__bg {
+    background-attachment: fixed;
+  }
+}
+
+/* --- Overlay cinematográfico por capas --- */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, rgba(15, 26, 48, 0.88) 0%, rgba(15, 26, 48, 0.62) 38%, rgba(15, 26, 48, 0.22) 70%, rgba(15, 26, 48, 0.12) 100%),
+    linear-gradient(to bottom, rgba(10, 18, 34, 0.55) 0%, rgba(10, 18, 34, 0) 22%, rgba(10, 18, 34, 0) 68%, rgba(10, 18, 34, 0.6) 100%),
+    radial-gradient(120% 90% at 15% 20%, rgba(184, 134, 63, 0.1), transparent 60%);
+}
+
+/* --- Contenido --- */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: clamp(5rem, 12vh, 7rem);
+  padding-bottom: clamp(3rem, 8vh, 4.5rem);
+}
+
+.hero__badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  color: #f3ede1;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: heroFadeUp 0.8s ease forwards;
+  animation-delay: 0.35s;
+}
+
+.hero__badge-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold-light);
+  flex-shrink: 0;
+}
+
+.hero__title {
+  max-width: 16ch;
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  font-weight: 500;
+  text-wrap: balance;
+  opacity: 0;
+  animation: heroFadeUp 0.9s ease forwards;
+  animation-delay: 0.55s;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--color-gold-light);
+  font-weight: 500;
+}
+
+.hero__lead {
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  margin-top: 1.5rem;
+  opacity: 0;
+  animation: heroFadeUp 0.9s ease forwards;
+  animation-delay: 0.8s;
+}
+
+.hero__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 2.25rem;
+  opacity: 0;
+  animation: heroFadeUp 0.9s ease forwards;
+  animation-delay: 1.05s;
+}
+
+.btn--hero-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.05rem 1.9rem;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px -8px rgba(184, 134, 63, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn--hero-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -6px rgba(184, 134, 63, 0.65);
+}
+
+.btn--hero-primary svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.btn--hero-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.btn--hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.05rem 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn--hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.hero__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.75rem;
+  margin-top: 2.75rem;
+  opacity: 0;
+  animation: heroFadeUp 0.9s ease forwards;
+  animation-delay: 1.3s;
+}
+
+.hero__metrics li {
+  position: relative;
+  padding-left: 1.35rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.hero__metrics li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--color-gold-light);
+  border-radius: 50%;
+}
+
+/* --- Indicador de scroll --- */
+.hero__scroll {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(1.25rem, 3vh, 2rem);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.65);
+  opacity: 0;
+  animation: heroFadeIn 1s ease forwards;
+  animation-delay: 1.8s;
+}
+
+.hero__scroll span {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero__scroll svg {
+  width: 16px;
+  height: 16px;
+  animation: heroScrollBounce 2s ease-in-out infinite;
+}
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroScrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__badge-pill,
+  .hero__title,
+  .hero__lead,
+  .hero__cta-row,
+  .hero__metrics,
+  .hero__scroll {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero__scroll svg {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero__title {
+    max-width: 14ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 100svh;
+    min-height: 720px;
+  }
+
+  .hero__bg {
+    background-position: 70% 30%;
+  }
+
+  .hero__content {
+    padding-top: clamp(6rem, 16vh, 7.5rem);
+  }
+
+  .hero__title {
+    max-width: none;
+    font-size: clamp(2.1rem, 9vw, 2.9rem);
+  }
+
+  .hero__lead {
+    max-width: none;
+  }
+
+  .hero__cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .btn--hero-primary,
+  .btn--hero-secondary {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+}

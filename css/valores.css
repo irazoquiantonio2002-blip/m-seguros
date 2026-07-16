@@ -1,0 +1,70 @@
+/* =========================================================
+   VALORES — franja de valores (Confianza / Acompañamiento / Planeación)
+   Antes vivía dentro de "Nuestra Esencia"; ahora es su propia sección
+   ligera, en tarjetas, para que respire y no compita con la foto.
+   ========================================================= */
+
+.valores {
+  background: var(--color-bg);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.value {
+  text-align: center;
+  background: var(--color-bg-soft);
+  border-radius: 8px;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 6px 20px -14px rgba(23, 40, 74, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.value:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -14px rgba(23, 40, 74, 0.26);
+}
+
+.value__icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 1.1rem;
+}
+
+.value__icon path,
+.value__icon circle,
+.value__icon polyline {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.value__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.value__text {
+  font-size: 0.85rem;
+  color: var(--color-text-gray);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 640px) {
+  .values {
+    grid-template-columns: 1fr;
+  }
+}

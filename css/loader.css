@@ -1,0 +1,105 @@
+/* =========================================================
+   LOADER — pantalla de entrada (~4s) antes de mostrar el sitio
+   ========================================================= */
+
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+  height: 100%;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ffffff;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(45% 45% at 50% 45%, rgba(184, 134, 63, 0.12), transparent 70%);
+}
+
+.loader__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.loader__logo {
+  width: clamp(110px, 16vw, 156px);
+  height: clamp(110px, 16vw, 156px);
+  opacity: 0;
+  transform: scale(0.86);
+  animation: loaderLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 10px 26px rgba(23, 40, 74, 0.14));
+}
+
+.loader__bar {
+  width: 200px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(23, 40, 74, 0.12);
+  overflow: hidden;
+}
+
+.loader__bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+  animation: loaderFill 3.4s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+@keyframes loaderLogoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes loaderFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__logo {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .loader__bar-fill {
+    animation: none;
+    width: 100%;
+  }
+
+  .loader {
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+}

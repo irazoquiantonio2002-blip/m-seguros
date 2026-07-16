@@ -1,0 +1,132 @@
+/* =========================================================
+   BASE — variables, reset, tipografía y utilidades globales
+   ========================================================= */
+
+:root {
+  --color-navy: #17284a;
+  --color-navy-soft: #253a63;
+  --color-gold: #b8863f;
+  --color-gold-light: #c9a15f;
+  --color-text-gray: #6b7280;
+  --color-bg: #ffffff;
+  --color-bg-soft: #fbfaf8;
+
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-sans: "Poppins", "Segoe UI", sans-serif;
+  --font-script: "Alex Brush", cursive;
+
+  --container-max: 1600px;
+  --container-padding: 5vw;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* El header es fixed (flota sobre el Hero); compensar al saltar por anclas */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-navy);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.rule-gold {
+  width: 70px;
+  height: 2px;
+  background: var(--color-gold);
+  border: none;
+  margin: 1.75rem 0;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--color-navy);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1.1rem 2.2rem;
+  border-radius: 4px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--color-navy-soft);
+  transform: translateY(-2px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
