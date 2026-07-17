@@ -104,16 +104,26 @@
   .proceso-step {
     display: grid;
     grid-template-columns: 54px 1fr;
-    gap: 1.25rem;
+    grid-template-areas:
+      "number title"
+      "number text";
+    column-gap: 1.25rem;
+    row-gap: 0.4rem;
     align-items: start;
   }
 
   .proceso-step__number {
+    grid-area: number;
     margin-bottom: 0;
   }
 
+  .proceso-step__title {
+    grid-area: title;
+  }
+
   .proceso-step__text {
-    max-width: 48ch;
+    grid-area: text;
+    max-width: none;
   }
 }
 
