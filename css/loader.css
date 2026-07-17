@@ -42,8 +42,8 @@ html.is-loading body {
 }
 
 .loader__logo {
-  width: clamp(110px, 16vw, 156px);
-  height: clamp(110px, 16vw, 156px);
+  width: auto;
+  height: clamp(80px, 11vw, 112px);
   opacity: 0;
   transform: scale(0.86);
   animation: loaderLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;

@@ -50,12 +50,12 @@
 .logo::before {
   content: "";
   position: absolute;
-  inset: -5px;
-  border-radius: 50%;
+  inset: -0.5rem -0.85rem;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 5px 18px rgba(10, 18, 34, 0.18);
   opacity: 0;
-  transform: scale(0.88);
+  transform: scale(0.94);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
@@ -67,8 +67,8 @@
 .logo__image {
   position: relative;
   z-index: 1;
-  width: 60px;
-  height: 60px;
+  width: auto;
+  height: 42px;
   flex-shrink: 0;
   display: block;
 }
@@ -239,7 +239,7 @@
 
 @media (max-width: 480px) {
   .logo__image {
-    width: 48px;
-    height: 48px;
+    width: auto;
+    height: 34px;
   }
 }
