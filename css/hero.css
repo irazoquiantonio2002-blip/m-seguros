@@ -26,12 +26,7 @@
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
-}
-
-@media (min-width: 901px) {
-  .hero__bg {
-    background-attachment: fixed;
-  }
+  background-attachment: fixed;
 }
 
 /* --- Overlay cinematográfico por capas --- */

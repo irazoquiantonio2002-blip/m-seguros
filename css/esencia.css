@@ -19,12 +19,7 @@
   background-size: cover;
   background-position: 78% center;
   background-repeat: no-repeat;
-}
-
-@media (min-width: 901px) {
-  .esencia__bg {
-    background-attachment: fixed;
-  }
+  background-attachment: fixed;
 }
 
 .esencia__overlay {

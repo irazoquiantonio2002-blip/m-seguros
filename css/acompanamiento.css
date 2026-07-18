@@ -19,12 +19,7 @@
   background-size: cover;
   background-position: 72% 35%;
   background-repeat: no-repeat;
-}
-
-@media (min-width: 901px) {
-  .acompanamiento__bg {
-    background-attachment: fixed;
-  }
+  background-attachment: fixed;
 }
 
 .acompanamiento__overlay {
